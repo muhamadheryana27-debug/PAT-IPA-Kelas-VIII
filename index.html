@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSAT IPA — Kelas VIII</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --primary: #0f766e; 
+  --primary-light: #ccfbf1;
+  --primary-dark: #115e59;
+  --bg: #F0F4F8;
+  --text: #1a2332;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--primary);padding:12px 16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.15)}
+.topbar-inner{display:flex;align-items:center;gap:10px}
+.topbar-icon{width:32px;height:32px;background:rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px}
+.topbar-text h1{font-size:14px;font-weight:600;color:#fff;line-height:1.2}
+.topbar-text p{font-size:11px;color:rgba(255,255,255,0.8)}
+
+/* NAVIGATION */
+.nav-scroll{overflow-x:auto;background:#fff;border-bottom:1px solid var(--border);-webkit-overflow-scrolling:touch}
+.nav-scroll::-webkit-scrollbar{display:none}
+.nav-tabs{display:flex;padding:0 8px;gap:4px;min-width:max-content}
+.nav-tab{padding:12px 14px;font-size:12px;font-weight:500;color:var(--text-muted);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all 0.15s}
+.nav-tab.active{color:var(--primary);border-bottom-color:var(--primary);font-weight:600}
+
+/* MAIN CONTENT */
+.main{padding:12px;max-width:650px;margin:0 auto}
+.section{display:none; animation: fadeIn 0.3s ease-in-out;}
+.section.active{display:block}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:16px;padding:20px;margin-bottom:16px;color:#fff;box-shadow:0 4px 12px rgba(15, 118, 110, 0.2)}
+.hero-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,0.2);font-size:11px;padding:4px 10px;border-radius:20px;margin-bottom:12px;font-weight:500}
+.hero h2{font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.3}
+.hero p{font-size:12px;opacity:0.9;line-height:1.6;margin-bottom:16px}
+
+/* CARDS & CONTAINERS */
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;border:1px solid var(--border);box-shadow:0 1px 2px rgba(0,0,0,0.02)}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.card-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.card-title{font-size:14px;font-weight:700;color:var(--text)}
+.card-sub{font-size:11px;color:var(--text-muted);margin-top:2px}
+.sec-title{font-size:15px;font-weight:700;color:var(--text);margin:20px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-title i{color:var(--primary);font-size:18px}
+
+/* CALLOUTS */
+.callout{border-radius:10px;padding:14px;margin-bottom:12px;border-left:4px solid}
+.callout-blue{background:#EFF6FF;border-color:#3b82f6}
+.callout-blue .ct{color:#1d4ed8}
+.callout-green{background:#F0FDF4;border-color:#10b981}
+.callout-green .ct{color:#047857}
+.callout-amber{background:#FFFBEB;border-color:#f59e0b}
+.callout-amber .ct{color:#b45309}
+.callout .ct{font-size:13px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.callout p{font-size:12.5px;line-height:1.6;color:var(--text)}
+
+/* LISTS & TABLES */
+.tlist{list-style:none;}
+.tlist li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f1f5f9;font-size:13px;color:#475569;line-height:1.6}
+.tlist li:last-child{border-bottom:none}
+.tlist li i{color:var(--primary);flex-shrink:0;margin-top:2px;font-size:16px}
+
+.kisi-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:8px}
+.kisi-table th{background:var(--primary-light);color:var(--primary-dark);padding:10px;text-align:left;font-weight:600;border-bottom:2px solid var(--primary)}
+.kisi-table td{padding:10px;border-bottom:1px solid var(--border);color:#475569;vertical-align:top;line-height:1.5}
+.kisi-table tr:last-child td{border-bottom:none;}
+
+/* GRID ITEMS */
+.dg{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+@media(min-width:480px){ .dg{grid-template-columns:repeat(2,1fr);} }
+.di{background:#F8FAFC;border-radius:8px;padding:12px;border:1px solid var(--border)}
+.di .dl{font-size:11px;color:var(--text-muted);margin-bottom:4px;font-weight:600}
+.di .dv{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
+.di .de{font-size:11.5px;color:#475569;line-height:1.5}
+
+/* FORMULA DISPLAY BOX */
+.formula-box { background: #f8fafc; padding: 12px; border-radius: 8px; text-align: center; font-size: 16px; font-weight: 600; margin: 10px 0; border: 1px solid var(--border); color: var(--primary-dark); letter-spacing: 0.5px; }
+
+/* QUIZ STYLES */
+.qprog{display:flex;gap:4px;margin-bottom:16px}
+.qdot{height:6px;flex:1;border-radius:3px;background:var(--border);transition:background 0.3s}
+.qdot.done{background:var(--primary)}
+.qdot.cur{background:#5eead4}
+.qnum{font-size:12px;color:var(--text-muted);margin-bottom:10px;font-weight:600}
+.qtext{font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:16px;line-height:1.6}
+.qopts{display:flex;flex-direction:column;gap:10px}
+.qopt{padding:12px 16px;border-radius:10px;border:2px solid var(--border);cursor:pointer;font-size:13.5px;color:var(--text);background:#fff;transition:all 0.2s;text-align:left;line-height:1.5;font-family:inherit;font-weight:500}
+.qopt:hover:not(:disabled){border-color:var(--primary-light);background:#f8fafc}
+.qopt.correct{background:#F0FDF4;border-color:#10b981;color:#047857}
+.qopt.wrong{background:#FEF2F2;border-color:#ef4444;color:#b91c1c}
+.qopt.reveal{background:#F0FDF4;border-color:#10b981;color:#047857}
+.qfb{margin-top:16px;padding:12px 14px;border-radius:10px;font-size:13px;line-height:1.6;display:none}
+.qfb.show{display:block;animation:fadeIn 0.3s}
+.qfb.ok{background:#F0FDF4;color:#047857;border:1px solid #a7f3d0}
+.qfb.no{background:#FEF2F2;color:#b91c1c;border:1px solid #fecaca}
+.qnav{display:flex;justify-content:flex-end;margin-top:16px}
+.qbtn{padding:10px 24px;border-radius:8px;border:none;background:var(--primary);color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:opacity 0.2s}
+.qbtn:hover{opacity:0.9}
+.qresult{text-align:center;padding:40px 20px;background:#fff;border-radius:16px;border:1px solid var(--border)}
+.qscore{font-size:48px;font-weight:800;color:var(--primary);margin-bottom:8px;line-height:1}
+.score-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.score-item{border-radius:10px;padding:12px;background:#f8fafc;border:1px solid var(--border)}
+.si-num{font-size:24px;font-weight:700;margin-bottom:4px}
+.si-lbl{font-size:11px;font-weight:600;text-transform:uppercase;color:var(--text-muted)}
+.bottom-space{height:40px}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-icon"><i class="ti ti-flask"></i></div>
+    <div class="topbar-text">
+      <h1>Ilmu Pengetahuan Alam (IPA)</h1>
+      <p>Persiapan PSAT · Kelas VIII SMP</p>
+    </div>
+  </div>
+</div>
+
+<div class="nav-scroll">
+  <div class="nav-tabs" id="navtabs">
+    <button class="nav-tab active" data-tab="overview">Panduan</button>
+    <button class="nav-tab" data-tab="fisika">Fisika</button>
+    <button class="nav-tab" data-tab="kimia">Kimia</button>
+    <button class="nav-tab" data-tab="bumi">Bumi & Antariksa</button>
+    <button class="nav-tab" data-tab="kisi">Kisi-Kisi</button>
+    <button class="nav-tab" data-tab="kuis">Latihan Soal</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="section active" id="tab-overview">
+    <div class="hero">
+      <div class="hero-badge"><i class="ti ti-target"></i> PSAT Terpadu Semester Genap</div>
+      <h2>Materi IPA Kelas VIII</h2>
+      <p>Pelajari ringkasan materi dan uji kemampuanmu langsung menggunakan simulasi soal yang disusun berdasarkan dokumen resmi sekolah.</p>
+    </div>
+
+    <div class="callout callout-blue">
+      <div class="ct"><i class="ti ti-info-circle"></i> Cakupan Ujian</div>
+      <p>Soal Penilaian Sumatif Akhir Tahun (PSAT) IPA Kelas 8 mencakup tiga cabang ilmu utama: Fisika (Usaha & Pesawat Sederhana), Kimia (Zat & Campuran), serta Ilmu Bumi (Struktur & Dinamika Litosfer).</p>
+    </div>
+
+    <div class="sec-title"><i class="ti ti-map-2"></i> Peta Konsep Belajar</div>
+    <div class="card">
+      <ul class="tlist">
+        <li><i class="ti ti-bolt"></i> <strong>Fisika:</strong> Konsep Usaha, Energi Mekanik, Daya, dan prinsip Pesawat Sederhana.</li>
+        <li><i class="ti ti-atom"></i> <strong>Kimia:</strong> Karakteristik Unsur, Senyawa, Campuran, serta metode pemisahannya.</li>
+        <li><i class="ti ti-planet"></i> <strong>Bumi & Antariksa:</strong> Lapisan Bumi, tektonisme, vulkanisme, dan mitigasi bencana.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="tab-fisika">
+    <div class="sec-title"><i class="ti ti-bolt"></i> Mekanika & Pesawat Sederhana</div>
+    
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#EFF6FF;color:#3b82f6"><i class="ti ti-arrow-right-bar"></i></div><div><div class="card-title">Usaha (W)</div><div class="card-sub">Gaya yang memindahkan benda</div></div></div>
+      <p style="font-size:13px; line-height:1.6;">Dalam fisika, usaha didefinisikan sebagai perkalian antara gaya dan perpindahan yang searah dengan gaya.</p>
+      <div class="formula-box">W = F &times; s</div>
+      <div class="dg">
+        <div class="di"><div class="dl">W (Work)</div><div class="dv">Usaha</div><div class="de">Satuan: Joule (J)</div></div>
+        <div class="di"><div class="dl">F (Force)</div><div class="dv">Gaya</div><div class="de">Satuan: Newton (N)</div></div>
+        <div class="di"><div class="dl">s (Space)</div><div class="dv">Perpindahan</div><div class="de">Satuan: Meter (m)</div></div>
+      </div>
+      <div class="callout callout-amber" style="margin-top:12px;">
+        <div class="ct">Contoh Analisis</div>
+        <p>Jika Andi mendorong lemari dengan gaya 100 N sejauh 2 meter, maka usahanya adalah 100 &times; 2 = 200 J.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#F0FDF4;color:#10b981"><i class="ti ti-stopwatch"></i></div><div><div class="card-title">Daya (P)</div><div class="card-sub">Kecepatan melakukan usaha</div></div></div>
+      <p style="font-size:13px; line-height:1.6;">Daya adalah besarnya usaha yang dilakukan per satuan waktu.</p>
+      <div class="formula-box">P = W &divide; t</div>
+      <div class="dg">
+        <div class="di"><div class="dl">P (Power)</div><div class="dv">Daya</div><div class="de">Satuan: Watt (W)</div></div>
+        <div class="di"><div class="dl">W (Work)</div><div class="dv">Usaha</div><div class="de">Satuan: Joule (J)</div></div>
+        <div class="di"><div class="dl">t (Time)</div><div class="dv">Waktu</div><div class="de">Satuan: Sekon (s)</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#FFFBEB;color:#f59e0b"><i class="ti ti-arrow-up-circle"></i></div><div><div class="card-title">Energi Potensial Gravitasi (E<sub>p</sub>)</div><div class="card-sub">Energi karena kedudukan</div></div></div>
+      <p style="font-size:13px; line-height:1.6;">Energi yang dimiliki suatu benda karena ketinggiannya terhadap suatu titik acuan.</p>
+      <div class="formula-box">E<sub>p</sub> = m &times; g &times; h</div>
+      <div class="callout callout-blue" style="margin-top:12px;">
+        <div class="ct">Hukum Kekekalan Energi</div>
+        <p>Saat meluncur menuruni bukit, energi kinetik benda bertambah karena kecepatannya naik, sedangkan energi potensial gravitasinya berkurang karena ketinggiannya turun.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#Fef2f2;color:#ef4444"><i class="ti ti-settings"></i></div><div><div class="card-title">Pesawat Sederhana</div><div class="card-sub">Mempermudah kerja manusia</div></div></div>
+      <p style="font-size:13px; line-height:1.6;">Tujuan utama penggunaan pesawat sederhana adalah mengubah arah gaya, memperkecil gaya, dan/atau mempercepat kerja.</p>
+      <div class="dg">
+        <div class="di"><div class="dl">Kelompok Utama</div><div class="dv">4 Jenis</div><div class="de">Bidang miring, katrol, tuas, dan roda berporos.</div></div>
+        <div class="di"><div class="dl">Katrol Majemuk</div><div class="dv">Keuntungan Mekanis</div><div class="de">Mengangkat beban 1200 N dengan katrol ber-tali 4, maka gaya hanya butuh 300 N.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="tab-kimia">
+    <div class="sec-title"><i class="ti ti-flask"></i> Klasifikasi Materi & Pemisahan</div>
+    
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#EFF6FF;color:#3b82f6"><i class="ti ti-atom"></i></div><div><div class="card-title">Unsur vs Senyawa</div><div class="card-sub">Zat Tunggal</div></div></div>
+      <div class="dg">
+        <div class="di"><div class="dl">Unsur</div><div class="dv">Zat paling sederhana</div><div class="de">Contoh: Besi (Fe), Emas (Au). Tidak bisa diuraikan lagi.</div></div>
+        <div class="di"><div class="dl">Senyawa</div><div class="dv">Gabungan Reaksi Kimia</div><div class="de">Contoh: Garam (NaCl), Air (H<sub>2</sub>O), Glukosa (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>).</div></div>
+      </div>
+      <div class="callout callout-amber" style="margin-top:12px;">
+        <div class="ct">Sifat Senyawa</div>
+        <p>Senyawa terbentuk melalui reaksi kimia dan sifat zat asli penyusunnya sudah <strong>tidak tampak lagi</strong>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#F0FDF4;color:#10b981"><i class="ti ti-droplet-half-2"></i></div><div><div class="card-title">Campuran</div><div class="card-sub">Gabungan fisik beberapa zat</div></div></div>
+      <ul class="tlist">
+        <li><i class="ti ti-check"></i> <strong>Campuran Homogen:</strong> Komponennya tercampur sempurna dan tidak dapat dibedakan kasat mata. Contoh: Air garam, sirup.</li>
+        <li><i class="ti ti-x"></i> <strong>Campuran Heterogen:</strong> Komponen masih dapat dibedakan secara kasat mata. Contoh: Air lumpur, air sungai, kopi hangat.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#F5F3FF;color:#8b5cf6"><i class="ti ti-filter"></i></div><div><div class="card-title">Metode Pemisahan Campuran</div><div class="card-sub">Pemisahan secara fisik</div></div></div>
+      <table class="kisi-table">
+        <tr><th>Metode</th><th>Prinsip / Contoh</th></tr>
+        <tr><td><strong>Filtrasi</strong></td><td>Perbedaan ukuran partikel. Contoh: Memisahkan ampas kopi dari air kopi.</td></tr>
+        <tr><td><strong>Destilasi</strong></td><td>Perbedaan titik didih zat cair. Contoh: Pemisahan air murni dari air laut.</td></tr>
+        <tr><td><strong>Sublimasi</strong></td><td>Perubahan wujud padat ke gas. Contoh: Memisahkan kapur barus dari pasir.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="tab-bumi">
+    <div class="sec-title"><i class="ti ti-planet"></i> Ilmu Bumi dan Kebencanaan</div>
+    
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#FFFBEB;color:#f59e0b"><i class="ti ti-layers-intersect"></i></div><div><div class="card-title">Struktur Lapisan Bumi</div><div class="card-sub">Urutan susunan bumi</div></div></div>
+      <div class="callout callout-blue">
+        <div class="ct">Urutan dari Luar ke Dalam</div>
+        <p>Kerak Bumi &rarr; Mantel Bumi &rarr; Inti Luar &rarr; Inti Dalam.</p>
+      </div>
+      <div class="dg">
+        <div class="di"><div class="dl">Kerak Bumi</div><div class="dv">Lapisan Luar</div><div class="de">Tempat tinggal bagi seluruh makhluk hidup.</div></div>
+        <div class="di"><div class="dl">Mantel Bumi</div><div class="dv">Lapisan Tengah</div><div class="de">Tempat asalnya magma cair gunung berapi.</div></div>
+        <div class="di"><div class="dl">Inti Luar</div><div class="dv">Cair</div><div class="de">Berwujud cair, tersusun dari logam besi dan nikel cair panas.</div></div>
+        <div class="di"><div class="dl">Inti Dalam</div><div class="dv">Padat</div><div class="de">Sangat panas namun tetap padat akibat tekanan masif lapisan di atasnya.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-ico" style="background:#FEF2F2;color:#ef4444"><i class="ti ti-activity"></i></div><div><div class="card-title">Dinamika Bumi</div><div class="card-sub">Gempa dan Tektonisme</div></div></div>
+      <ul class="tlist">
+        <li><i class="ti ti-volcano"></i> <strong>Gempa Vulkanik:</strong> Akibat aktivitas pergerakan magma di dalam gunung api.</li>
+        <li><i class="ti ti-ripple"></i> <strong>Gempa Tektonik:</strong> Disebabkan pergerakan lempeng pada litosfer yang dipengaruhi arus konveksi panas mantel bumi.</li>
+        <li><i class="ti ti-map-pin"></i> <strong>Kondisi Geologis Indonesia:</strong> Sangat rawan gempa dan tsunami karena terletak di pertemuan 3 lempeng aktif utama (Eurasia, Indo-Australia, Pasifik).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section" id="tab-kisi">
+    <div class="sec-title"><i class="ti ti-file-text"></i> Kisi-Kisi Ringkas PSAT</div>
+    <div class="card">
+      <table class="kisi-table">
+        <tr><th>Topik</th><th>Indikator Kompetensi Soal</th></tr>
+        <tr>
+          <td><strong>Fisika</strong></td>
+          <td>
+            • Menghitung nilai Usaha (W = F &times; s).<br>
+            • Menghitung Daya (P = W &divide; t).<br>
+            • Mengidentifikasi faktor Energi Potensial Gravitasi.<br>
+            • Analisis perubahan energi kinetik & potensial benda meluncur.<br>
+            • Menentukan keuntungan mekanis sistem katrol majemuk.
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Kimia</strong></td>
+          <td>
+            • Mengenal lambang unsur kimia umum (Fe, Au, Na).<br>
+            • Membedakan karakteristik unsur, senyawa, dan campuran.<br>
+            • Menentukan sifat kimia pembentukan zat senyawa.<br>
+            • Membedakan campuran homogen dan heterogen secara fisik.<br>
+            • Menentukan metode pemisahan campuran yang tepat (Filtrasi, dll).
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Bumi</strong></td>
+          <td>
+            • Mengurutkan 4 lapisan penyusun bumi.<br>
+            • Menganalisis perbedaan karakteristik wujud inti luar dan inti dalam.<br>
+            • Mengidentifikasi asal usul magma gunung berapi.<br>
+            • Membedakan pemicu gempa tektonik dan vulkanik.<br>
+            • Menghubungkan kondisi geografis lempeng Indonesia dengan mitigasi bencana.
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section" id="tab-kuis">
+    <div class="sec-title"><i class="ti ti-device-gamepad-2"></i> Simulasi Ujian Interaktif</div>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px">Latihan soal interaktif dengan visualisasi simbol sains yang rapi dan responsif.</p>
+    <div id="quiz-wrap"></div>
+  </div>
+
+  <div class="bottom-space"></div>
+</div>
+
+<script>
+// Tab Navigation
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+});
+
+// Fixed Questions Array with native HTML formatting inside strings
+const questions = [
+  {
+    q: "Seorang anak mendorong sebuah kotak dengan gaya 50 N sehingga kotak tersebut berpindah sejauh 4 meter. Berapakah besar usaha yang dilakukan anak tersebut?",
+    opts: ["12,5 J", "46 J", "200 J", "250 J"],
+    ans: 2,
+    fb: "Usaha (W) = Gaya (F) &times; Perpindahan (s). Maka, W = 50 N &times; 4 m = 200 J."
+  },
+  {
+    q: "Seorang pekerja memindahkan sebuah kotak dengan gaya konstan sebesar 100 N sejauh 5 meter. Pekerjaan ini diselesaikan dalam waktu 10 detik. Berapakah daya yang dikeluarkan oleh pekerja tersebut?",
+    opts: ["10 Watt", "20 Watt", "50 Watt", "100 Watt"],
+    ans: 2,
+    fb: "Daya (P) = Usaha (W) &divide; Waktu (t). Cari usaha terlebih dahulu: W = 100 N &times; 5 m = 500 J. Kemudian Daya = 500 J &divide; 10 s = 50 Watt."
+  },
+  {
+    q: "Seorang pemain ski meluncur menuruni bukit salju dari puncak hingga mencapai dasar. Pernyataan yang benar mengenai perubahan energi mekanik pemain tersebut adalah...",
+    opts: ["Energi kinetik berkurang dan energi potensial bertambah", "Energi kinetik bertambah dan energi potensial berkurang", "Energi kinetik dan potensial keduanya bertambah", "Energi kinetik dan potensial keduanya berkurang"],
+    ans: 1,
+    fb: "Saat posisi bergerak turun, ketinggian berkurang (Energi Potensial turun) sedangkan kecepatan bertambah cepat (Energi Kinetik naik)."
+  },
+  {
+    q: "Pernyataan di bawah ini yang merupakan karakteristik utama dari zat tunggal berupa senyawa adalah...",
+    opts: ["Hanya terdiri atas satu jenis atom murni", "Sifat zat asli penyusunnya masih tampak jelas", "Terbentuk dari beberapa unsur melalui reaksi kimia dengan sifat baru", "Komponennya dapat dipisahkan kembali secara filtrasi biasa"],
+    ans: 2,
+    fb: "Senyawa terbentuk melalui reaksi kimia dari beberapa unsur, menghasilkan zat baru yang sifat asli penyusunnya sudah tidak tampak lagi."
+  },
+  {
+    q: "Untuk memisahkan komponen padatan padat yang tidak larut di dalam suatu cairan, seperti memisahkan ampas kopi kasar dari air kopi, metode pemisahan campuran yang paling sesuai adalah...",
+    opts: ["Destilasi", "Kromatografi", "Sublimasi", "Filtrasi"],
+    ans: 3,
+    fb: "Filtrasi (penyaringan) memisahkan partikel padat tak larut dari cairan berdasarkan perbedaan ukuran pori penyaring."
+  },
+  {
+    q: "Campuran homogen adalah campuran yang seluruh bagiannya tercampur sempurna sehingga tidak dapat dibedakan lagi zat penyusunnya secara kasat mata. Contoh campuran homogen di bawah ini adalah...",
+    opts: ["Air dengan minyak goreng", "Air sungai yang keruh", "Larutan air garam murni", "Seduhan air kopi hitam"],
+    ans: 2,
+    fb: "Air garam tercampur secara merata (homogen) sehingga partikel garam tidak lagi terlihat terpisah dari airnya."
+  },
+  {
+    q: "Inti Bumi bagian luar memiliki karakteristik fisik yang khas dan berbeda dari bagian inti dalam, yaitu...",
+    opts: ["Berbentuk gas dengan tekanan atmosfer tinggi", "Berwujud cair pekat yang kaya besi dan nikel panas", "Berwujud padat murni berlapis kristal silikat", "Berwujud hampa udara karena letaknya di pusat bumi"],
+    ans: 1,
+    fb: "Inti bumi bagian luar berwujud cair dinamis yang tersusun atas lelehan besi dan nikel cair panas."
+  },
+  {
+    q: "Suhu di bagian inti dalam bumi sangatlah ekstrem panas, namun material penyusunnya tetap berwujud padat. Fenomena fisika ini terjadi karena...",
+    opts: ["Suhu di pusat bumi tiba-tiba mendingin", "Tidak adanya gaya gravitasi bumi di pusat inti", "Tekanan yang amat sangat besar memadatkan material logam", "Inti dalam dilapisi oleh es abadi bawah tanah"],
+    ans: 2,
+    fb: "Tekanan hidrostatik dari seluruh lapisan bumi di atasnya sangat masif, memaksa atom logam besi-nikel tetap merapat kokoh dalam wujud padat meskipun suhunya sangat tinggi."
+  }
+];
+
+let cur = 0, score = 0, answered = false;
+
+function renderQuiz() {
+  const wrap = document.getElementById('quiz-wrap');
+  if (cur >= questions.length) {
+    const pct = Math.round((score / questions.length) * 100);
+    wrap.innerHTML = `
+      <div class="qresult">
+        <div class="qscore">${pct}</div>
+        <p style="color:var(--text-muted); font-weight:600; font-size:14px; margin-bottom:15px;">SKOR ANDA</p>
+        <div class="score-breakdown">
+          <div class="score-item"><div class="si-num" style="color:#047857">${score}</div><div class="si-lbl">Benar</div></div>
+          <div class="score-item"><div class="si-num" style="color:#b91c1c">${questions.length - score}</div><div class="si-lbl">Salah</div></div>
+          <div class="score-item"><div class="si-num" style="color:#1d4ed8">${questions.length}</div><div class="si-lbl">Soal</div></div>
+        </div>
+        <button class="qbtn" onclick="restartQuiz()"><i class="ti ti-refresh"></i> Ulangi Latihan</button>
+      </div>`;
+    return;
+  }
+
+  const q = questions[cur];
+  const dots = questions.map((_, i) => `<div class="qdot ${i < cur ? 'done' : i === cur ? 'cur' : ''}"></div>`).join('');
+  const opts = q.opts.map((o, i) => `<button class="qopt" id="opt${i}" onclick="answer(${i})">${String.fromCharCode(65 + i)}. ${o}</button>`).join('');
+  
+  wrap.innerHTML = `
+    <div class="qprog">${dots}</div>
+    <div class="qnum">Soal ${cur + 1} dari ${questions.length}</div>
+    <div class="qtext">${q.q}</div>
+    <div class="qopts">${opts}</div>
+    <div id="qfb" class="qfb"></div>
+    <div class="qnav"><button class="qbtn" id="qnext" style="display:none" onclick="nextQuestion()">Lanjut <i class="ti ti-arrow-right"></i></button></div>
+  `;
+  answered = false;
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  
+  const q = questions[cur];
+  const isCorrect = idx === q.ans;
+  
+  document.querySelectorAll('.qopt').forEach(btn => btn.disabled = true);
+  
+  if (isCorrect) {
+    score++;
+    document.getElementById(`opt${idx}`).classList.add('correct');
+  } else {
+    document.getElementById(`opt${idx}`).classList.add('wrong');
+    document.getElementById(`opt${q.ans}`).classList.add('reveal');
+  }
+  
+  const fbDiv = document.getElementById('qfb');
+  fbDiv.innerHTML = `<strong>${isCorrect ? 'Benar!' : 'Kurang Tepat.'}</strong> ${q.fb}`;
+  fbDiv.className = `qfb show ${isCorrect ? 'ok' : 'no'}`;
+  
+  document.getElementById('qnext').style.display = 'block';
+}
+
+function nextQuestion() {
+  cur++;
+  renderQuiz();
+}
+
+function restartQuiz() {
+  cur = 0;
+  score = 0;
+  renderQuiz();
+}
+
+// Mulai Kuis saat halaman dimuat
+renderQuiz();
+</script>
+</body>
+</html>
